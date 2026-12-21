@@ -1,0 +1,141 @@
+깃은 버전관리 도구로 원하는 파일이나 폴더를 수정할때마다 복사해서 할 필요없이 한 파일에 대해서 여러 상태를 왔다가 갔다 할수 있음.
+
+git config --global git.name ""
+git config --global git.email ""
+
+1.원하는 폴더에서 git init으로 git 활성화 하기
+
+2.git의3가지 절차가 있음
+
+working directory -> staging area -> repositery
+
+working directory는 실제로 내가 작업하는 공간
+ 
+staging area는 repositery로 가기전 임시로 파일들을 올려놓는 공간
+
+repositery는 실제로 내가 원하는 파일의 여러 버전을 올려놓을수 있는 공간
+
+먼저 버전을 나눠서 관리하고 싶은 파일들을 골라서 staging area에 올려놓고 그 다음 commit 하면 그 변경 사항들이 하나의 버전으로 
+repositery에 저장됨
+
+깃은 버전관리 도구로 원하는 파일이나 폴더를 수정할때마다 복사해서 할 필요없이 한 파일에 대해서 여러 상태를 왔다가 갔다 할수 있음.
+
+git config --global git.name ""
+git config --global git.email ""
+
+1.원하는 폴더에서 git init으로 git 활성화 하기
+
+2.git의3가지 절차가 있음
+
+working directory -> staging area -> repositery
+
+working directory는 실제로 내가 작업하는 공간
+
+staging area는 repositery로 가기전 임시로 파일들을 올려놓는 공간
+
+repositery는 실제로 내가 원하는 파일의 여러 버전을 올려놓을수 있는 공간
+
+먼저 버전을 나눠서 관리하고 싶은 파일들을 골라서 staging area에 올려놓고 그 다음 commit 하면 그 변경 사항들이 하나의 버전으로     
+repositery에 저장됨
+
+  
+working directory -> staging area 
+
+git add [file] ... | 원하는 파일만 올려놓기
+git add . | 파일 전부 올려놓기
+
+------------------------------------
+
+staging area -> repositery 
+
+git commit | staging area에 올려져 있는 모든 변경사항들을 하나의 버전으로 묶어서 저장함
+
+------------------------------------
+
+git status | 현재 파일이 어떤 상태인지 확인함
+
+1.untracked -> 한번도 안건드려서 git이 추적하지 않는 파일 (add 전까지가 기준)
+2.modified -> 1번 이상 커밋된적 있고 수정된 파일
+3.unmodified -> 한번 이상 커밋된적 있고 마지막 수정 이후에 한번도 안건든 파일
+
+------------------------------------
+
+git log | 커밋된 목록을 보여줌
+
+git log -p | 변경사항까지 함께 출력
+
+git log --oneline | 각 커밋의 한줄 요약본으로 보여줌
+
+git log -n (n=1,2,3,4,5...) | n줄 만큼 보여줌
+
+-----------------------------------
+
+.gitignore | git의 추적을 원치 않는 파일들을 담는 파일
+
+git init한 폴더에서 .gitignore 파일 생성하고 거기 안에 추적을 원치 않는 파일이나 폴더의 이름을 적으면 무시됨
+(단, 한번이상 add 된적 있다면 따로 무시 안되니까)
+
+------------------------------------
+
+git checkout [commit hash] | 그 버전으로 돌아감
+
+------------------------------------
+
+git reflog | HEAD가 이동해온 이력을 보여주는 명령어
+
+------------------------------------
+
+git reset [HEAD] [file name] | 실수로 add 하거나 commit 한것을 되돌리는 방
+
+git reset [file name] | 항상 mixed로 작동함
+
+git reset [HEAD] --soft | 리포지터리에서만 뺌
+
+git reset [HEAD] --mixed | 리포지터리 + 스테이징 에리어 에서 뺌
+
+git reset [HEAD] --hard | 리포지터리 + 스테이징 에리어 + 워킹 디렉토리 에서 뺌
+
+*해시는 목적지를 가르킴 (5번째 커밋에서 1번째 커밋으로 reset 하면 2,3,4,5가 다같이 reset됨) 
+------------------------------------
+
+git revert [HEAD] | 실수로 커밋했을때 그 수정 기록도 남기는것 
+
+revert의 해시는 없에고 싶은 타겟 해시를 입력하면 됨
+그러면 그 해시에 해당하는 커밋이 없어지고 가장 최근 커밋의 파일 내용으로 돌아감. 그리고 기록에도 수정기록이 남겨짐
+
+-----------------------------------
+
+git branch | 브랜치 목록 확인하기
+
+git branch [name] | 브랜치 생성하기
+
+git branch -d [name] | 브랜치 삭제하기
+
+git switch/checkout [branch-name] | 특정 브랜치로 이동하기(switch는 브랜치 전용 이동 명령어)
+
+git branch [branch-name] [commit hash] | 특정 커밋에서 특정 이름으로 브랜치 생성하기
+
+
+branch는 기존 커밋들을 주축으로 가지를 뻗어가나는것처럼 각 커밋마다 새로운 기능들을 실험적으로 테스트 해볼수 있음
+
+
+------------------------------------
+
+git merge [branch name] | 브랜치를 몸통에 병합하기
+
+git merge를 할때는 항상 브랜치를 병합할 위치에서 해야함 (master)
+
+------------------------------------
+github랑 연결하기
+
+git remote -v | 현재 로컬 깃이랑 연결된 원격 저장소가 있는지 확인하기
+
+git remote add [remote repo alias] [remote repo link] | 원격 저장소랑 연결하기 (원격 저장소를 별칭 하나로 저장하는것)
+
+git push
+
+git pull
+
+git fetch
+
+
